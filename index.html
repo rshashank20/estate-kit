@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shashank Properties — Find your home</title>
+<style>
+  :root{ --wa:#25D366; --wa-dark:#075E54; --wa-light:#DCF8C6; --ink:#1c2b26; --mut:#5f6f68; --bg:#f4f7f5; --card:#fff; --line:#e2eae5; --red:#d9534f; --amber:#e8a13a; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  a{ color:var(--wa-dark); }
+  header{ background:var(--wa-dark); color:#fff; padding:14px 18px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:10; }
+  header .logo{ font-size:20px; font-weight:800; letter-spacing:.3px; }
+  header .tag{ font-size:12px; opacity:.85; }
+  header nav{ margin-left:auto; display:flex; gap:14px; font-size:14px; }
+  header nav a{ color:#fff; text-decoration:none; opacity:.9; }
+  header nav a:hover{ opacity:1; text-decoration:underline; }
+  .setup-banner{ background:#fdecea; color:#7a1f1a; border-bottom:1px solid #f3c2bd; font-size:14px; text-align:center; padding:12px 14px; display:none; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:18px 14px 60px; }
+  .hero{ background:linear-gradient(135deg,var(--wa-dark),#128C7E); color:#fff; border-radius:16px; padding:26px 22px; margin-bottom:18px; }
+  .hero h1{ font-size:26px; margin-bottom:6px; }
+  .hero p{ opacity:.92; font-size:15px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2{ font-size:17px; margin-bottom:12px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media(max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  label{ display:block; font-size:12.5px; font-weight:600; color:var(--mut); margin:8px 0 4px; }
+  input,select,textarea{ width:100%; padding:10px; border:1px solid var(--line); border-radius:9px; font-size:14.5px; background:#fff; }
+  button{ cursor:pointer; border:none; border-radius:9px; padding:10px 16px; font-size:14.5px; font-weight:600; }
+  .btn{ background:var(--wa); color:#063; }
+  .btn:hover{ background:#1eb856; }
+  .btn-dark{ background:var(--wa-dark); color:#fff; }
+  .btn-ghost{ background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .btn-sm{ padding:6px 10px; font-size:12.5px; }
+  .prop{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .prop img{ width:100%; height:150px; object-fit:cover; display:block; background:#dfe8e2; }
+  .prop .pb{ padding:11px 12px; }
+  .prop .pt{ font-weight:700; font-size:15px; }
+  .prop .pp{ color:var(--wa-dark); font-weight:800; font-size:16px; margin:3px 0; }
+  .prop .pm{ font-size:12.5px; color:var(--mut); }
+  .tagchip{ display:inline-block; background:var(--wa-light); color:var(--wa-dark); font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; margin-bottom:5px; }
+  .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .stat{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; }
+  .stat .n{ font-size:26px; font-weight:800; color:var(--wa-dark); }
+  .stat .l{ font-size:12px; color:var(--mut); font-weight:600; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:8px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .pill{ display:inline-block; padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:700; }
+  .pill-New{ background:#eef1f0; color:#444; } .pill-Interested{ background:#dbeafe; color:#1e40af; }
+  .pill-Sitevisit{ background:#fef3c7; color:#92400e; } .pill-Dealclosed{ background:#dcfce7; color:#166534; }
+  .pill-Lost{ background:#fee2e2; color:#991b1b; }
+  .tabs{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .tabs button{ background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .tabs button.on{ background:var(--wa-dark); color:#fff; border-color:var(--wa-dark); }
+  .toolbar{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .toolbar > *{ flex:1; min-width:130px; }
+  .toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#123; color:#fff; padding:11px 18px; border-radius:10px; font-size:14px; display:none; z-index:50; max-width:92vw; text-align:center; }
+  .muted{ color:var(--mut); font-size:13px; }
+  .hidden{ display:none !important; }
+  .due{ border-left:4px solid var(--red); }
+  footer{ text-align:center; color:var(--mut); font-size:12.5px; padding:20px 10px 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo" id="agencyName">Shashank Properties</div>
+    <div class="tag" id="agencyTag">Har lead ek jagah — koi follow-up miss nahi</div>
+  </div>
+  <nav>
+    <a href="#" onclick="showPublic();return false;">Home</a>
+    <a href="#admin">Agent Dashboard</a>
+  </nav>
+</header>
+<div class="setup-banner" id="setupBanner"><b>Setup not complete</b> — connect n8n (see README) and set the real <b>apiUrl</b> in this page's CONFIG before going live.</div>
+
+<!-- ================= PUBLIC / CUSTOMER VIEW ================= -->
+<main class="wrap" id="publicView">
+  <section class="hero" id="heroBox">
+    <h1 id="heroTitle">Apni pasand ki property, bina jhanjhat</h1>
+    <p>Requirement batayein — matching properties WhatsApp par bhi milengi, aur site visit yahin se book ho jayega.</p>
+  </section>
+
+  <section class="card" id="reqCard">
+    <h2>Apni requirement batayein</h2>
+    <form id="reqForm">
+      <div class="grid2">
+        <div><label>Naam</label><input id="f_name" required placeholder="Apna poora naam"></div>
+        <div><label>WhatsApp number</label><input id="f_phone" required inputmode="numeric" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Buy ya Rent?</label><select id="f_purpose"><option>Buy</option><option>Rent</option></select></div>
+        <div><label>Type</label><select id="f_type"></select></div>
+      </div>
+      <div class="grid2">
+        <div><label>Area</label><select id="f_area"></select></div>
+        <div><label>Budget</label><select id="f_budget"></select></div>
+      </div>
+      <p style="margin-top:14px"><button class="btn" type="submit" style="width:100%">Matching properties dekhein</button></p>
+      <p class="muted" style="margin-top:8px">Submit karte hi aapka personal page ban jayega — wahan se site visit book / cancel kar sakte hain.</p>
+    </form>
+    <div id="formResult" class="hidden">
+      <h2 style="margin-top:6px">Aapke matches</h2>
+      <div class="grid" id="formMatches"></div>
+      <p style="margin-top:12px"><a id="myPageLink" href="#">Mera page kholein (visits yahan se book karein) →</a></p>
+    </div>
+  </section>
+
+  <section id="customerCard" class="card hidden">
+    <h2 id="custTitle">Mera page</h2>
+    <p class="muted" id="custReq"></p>
+    <h3 style="margin:14px 0 8px;font-size:15px">Matching properties</h3>
+    <div class="grid" id="custMatches"></div>
+    <h3 style="margin:16px 0 8px;font-size:15px">Meri site visits</h3>
+    <div id="custVisits"></div>
+    <div id="bookBox" class="hidden" style="margin-top:14px">
+      <h3 style="font-size:15px;margin-bottom:6px">Site visit book karein — <span id="bookPropName"></span></h3>
+      <label>Slot chunein</label>
+      <select id="slotSelect"></select>
+      <p style="margin-top:10px"><button class="btn" onclick="confirmBooking()">Visit confirm karein</button>
+      <button class="btn-ghost" onclick="hideBook()">Band karein</button></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="font-size:18px;margin:6px 0 12px">Available properties</h2>
+    <div class="grid" id="propGrid"></div>
+  </section>
+</main>
+
+<!-- ================= ADMIN VIEW ================= -->
+<main class="wrap hidden" id="adminView">
+  <section class="card" id="pinCard">
+    <h2>Agent Dashboard — PIN</h2>
+    <p class="muted">Use the PIN set in CONFIG (<b>adminPin</b>) in this page — keep it the same as <b>SETTINGS.ADMIN_PIN</b> in the n8n workflows. Note: this PIN gate is client-side; anyone with the page source can see it, so don't treat it as strong security.</p>
+    <div class="grid2" style="margin-top:10px">
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN">
+      <button class="btn-dark" onclick="tryPin()">Login</button>
+    </div>
+  </section>
+
+  <section id="dashCard" class="hidden">
+    <div class="tabs">
+      <button data-tab="overview" class="on" onclick="tabGo('overview')">Overview</button>
+      <button data-tab="leads" onclick="tabGo('leads')">Leads</button>
+      <button data-tab="visits" onclick="tabGo('visits')">Site visits</button>
+      <button data-tab="properties" onclick="tabGo('properties')">Properties</button>
+      <button data-tab="followups" onclick="tabGo('followups')">Follow-ups due</button>
+    </div>
+
+    <div id="tab-overview">
+      <div class="stats" id="statBoxes"></div>
+      <div class="card" style="margin-top:14px"><h2>Leads by source</h2><div id="bySource"></div></div>
+    </div>
+
+    <div id="tab-leads" class="hidden">
+      <div class="toolbar">
+        <select id="fltStatus" onchange="renderLeads()"><option value="">All status</option><option>New</option><option>Interested</option><option>Site visit</option><option>Deal closed</option><option>Lost</option></select>
+        <select id="fltSource" onchange="renderLeads()"><option value="">All sources</option><option>Website</option><option>WhatsApp</option><option>Portal</option><option>Instagram</option><option>Call</option></select>
+        <input id="fltSearch" placeholder="Search name / phone" oninput="renderLeads()">
+      </div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Phone</th><th>Source</th><th>Requirement</th><th>Status</th><th></th></tr></thead><tbody id="leadRows"></tbody></table></div>
+      <div class="card hidden" id="leadDetail" style="margin-top:14px"></div>
+    </div>
+
+    <div id="tab-visits" class="hidden">
+      <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Time</th><th>Property</th><th>Lead</th><th>Status</th><th></th></tr></thead><tbody id="visitRows"></tbody></table></div>
+    </div>
+
+    <div id="tab-properties" class="hidden">
+      <div class="card">
+        <h2 id="propFormTitle">Add property</h2>
+        <input type="hidden" id="p_id">
+        <div class="grid2">
+          <div><label>Title</label><input id="p_title" placeholder="e.g. 2BHK Flat — Whitefield"></div>
+          <div><label>Status</label><select id="p_status"><option>Available</option><option>Hold</option><option>Sold</option><option>Rented</option></select></div>
+        </div>
+        <div class="grid2">
+          <div><label>Purpose</label><select id="p_purpose"><option>Buy</option><option>Rent</option></select></div>
+          <div><label>Type</label><select id="p_type"></select></div>
+        </div>
+        <div class="grid2">
+          <div><label>Area</label><select id="p_area"></select></div>
+          <div><label>Price (₹ — rent = per month)</label><input id="p_price" type="number" placeholder="8500000"></div>
+        </div>
+        <div class="grid2">
+          <div><label>Size</label><input id="p_size" placeholder="e.g. 1150 sqft"></div>
+          <div><label>Photo URL (public jpg/png)</label><input id="p_photo" placeholder="https://..."></div>
+        </div>
+        <label>Google Maps location link</label><input id="p_location" placeholder="https://maps.google.com/...">
+        <p style="margin-top:12px"><button class="btn-dark" onclick="saveProperty()">Save property</button>
+        <button class="btn-ghost" onclick="resetPropForm()">Clear</button></p>
+      </div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Title</th><th>Area</th><th>Type</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody id="propRows"></tbody></table></div>
+    </div>
+
+    <div id="tab-followups" class="hidden">
+      <p class="muted" style="margin-bottom:10px">Leads with no reply for 3+ days and no visit booked. The hourly workflow sends these an automatic WhatsApp follow-up (max 2).</p>
+      <div id="followList"></div>
+    </div>
+  </section>
+</main>
+
+<footer><span id="footAgency">Shashank Properties</span> • Real Estate Lead Automation Kit</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= CONFIG — FILL THESE IN PER CLIENT before going live =================
+   agencyName : the dealer's business name, shown in the header/footer
+   tagline    : one-line tagline under the agency name
+   phone      : agency display phone (e.g. '+91 98XXX XXXXX') — fill per client
+   whatsapp   : bot WhatsApp number with country code, digits only (e.g. '9198XXXXXXXX')
+   apiUrl     : Workflow 1 (estate-api) Production URL from n8n, e.g. 'https://<you>.app.n8n.cloud/webhook/estate'
+   adminPin   : dashboard PIN — MUST match SETTINGS.ADMIN_PIN in workflows 1–3
+========================================================================================= */
+const CONFIG = {
+  agencyName: 'Shashank Properties',
+  tagline: 'Har lead ek jagah — koi follow-up miss nahi',
+  phone: '',
+  whatsapp: '',
+  apiUrl: 'https://YOUR-N8N-HOST/webhook/estate',
+  adminPin: '1234'
+};
+const CONFIGURED = !CONFIG.apiUrl.includes('YOUR-N8N-HOST');
+
+/* ================= API (all data comes from workflow 1 — no local/demo data) ================= */
+async function api(action, payload){
+  payload = Object.assign({ action }, payload||{});
+  if (!CONFIGURED) return { ok:false, error:'setup' };
+  try {
+    const isRead = ['config','customer','admin','slots'].includes(action);
+    const res = await fetch(CONFIG.apiUrl + (isRead ? '?'+new URLSearchParams(payload) : ''),
+      isRead ? {} : { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    return await res.json();
+  } catch (e) {
+    return { ok:false, error:'network' };
+  }
+}
+function setupIncomplete(){
+  document.getElementById('setupBanner').style.display = 'block';
+}
+
+/* ================= UI helpers ================= */
+const $ = id => document.getElementById(id);
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none', 3200); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtPrice(n, purpose){
+  n = Number(n)||0;
+  if (purpose==='Rent') return '₹'+n.toLocaleString('en-IN')+'/month';
+  if (n>=10000000) return '₹'+(n/10000000).toFixed(n%10000000===0?0:2)+' Cr';
+  return '₹'+(n/100000).toFixed(n%100000===0?0:1)+' L';
+}
+function propCard(p, btnHtml){
+  return '<div class="prop">' + (p.photo ? '<img src="'+esc(p.photo)+'" alt="">' : '')
+    + '<div class="pb">' + (p.tag ? '<span class="tagchip">'+esc(p.tag)+'</span>' : '')
+    + '<div class="pt">'+esc(p.title)+'</div><div class="pp">'+esc(p.priceLabel||fmtPrice(p.price,p.purpose))+'</div>'
+    + '<div class="pm">'+esc(p.type)+' • '+esc(p.area)+' • '+esc(p.size)+'</div>'
+    + (btnHtml||'') + '</div></div>';
+}
+function fillSelect(el, items, valKey, labelKey){
+  el.innerHTML = items.map(it=>'<option value="'+esc(valKey?it[valKey]:it)+'">'+esc(labelKey?it[labelKey]:it)+'</option>').join('');
+}
+
+/* ================= Public view ================= */
+let CFG = null, myLeadId = null, pendingPropId = '', bookPropId = '', custSlots = [];
+
+async function initPublic(){
+  $('agencyName').textContent = CONFIG.agencyName; $('agencyTag').textContent = CONFIG.tagline; $('footAgency').textContent = CONFIG.agencyName;
+  if (!CONFIGURED){ setupIncomplete(); $('propGrid').innerHTML = '<p class="muted">Setup not complete — connect n8n (see README) to start showing properties.</p>'; return; }
+  CFG = await api('config');
+  if (!CFG || !CFG.ok) { setupIncomplete(); toast('Server se connect nahi hua — apiUrl check karein'); return; }
+  fillSelect($('f_type'), CFG.types); fillSelect($('f_area'), CFG.areas.concat(['Any']));
+  fillSelect($('p_type'), CFG.types); fillSelect($('p_area'), CFG.areas);
+  refreshBudgets();
+  $('f_purpose').addEventListener('change', refreshBudgets);
+  $('propGrid').innerHTML = CFG.properties.map(p => propCard(p,
+    '<p style="margin-top:9px"><button class="btn btn-sm" onclick="interested(\''+p.id+'\')">Interested</button></p>')).join('')
+    || '<p class="muted">Abhi koi property available nahi hai.</p>';
+  const lid = new URLSearchParams(location.search).get('l');
+  if (lid) loadCustomer(lid);
+}
+function refreshBudgets(){ if (CFG) fillSelect($('f_budget'), (CFG.budgets[$('f_purpose').value]||[]), 'id', 'label'); }
+
+async function interested(propId){
+  const name = $('f_name').value.trim(), phone = $('f_phone').value.trim();
+  if (!name || phone.replace(/\D/g,'').length < 10){
+    pendingPropId = propId;
+    window.scrollTo({ top:0, behavior:'smooth' });
+    toast('Pehle naam + WhatsApp number bharein — phir submit karein, property note ho jayegi.');
+    return;
+  }
+  const r = await api('lead', { name, phone, source:'Website', propId,
+    purpose:$('f_purpose').value, type:$('f_type').value, area:$('f_area').value, budget:$('f_budget').value });
+  if (r.ok){ myLeadId = r.leadId; toast('Interest save ho gaya! Aapka page: ?l='+r.leadId); showFormMatches(r); }
+  else toast('Kuch gadbad hui — dobara try karein');
+}
+function showFormMatches(r){
+  $('formResult').classList.remove('hidden');
+  $('formMatches').innerHTML = (r.matches||[]).map(p=>propCard(p)).join('') || '<p class="muted">Exact match abhi nahi mila — agent aapko call karega.</p>';
+  const link = $('myPageLink'); link.href = '?l='+r.leadId; link.textContent = 'Mera page kholein (visits yahan se book karein) →';
+}
+$('reqForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await api('lead', { name:$('f_name').value.trim(), phone:$('f_phone').value.trim(), source: new URLSearchParams(location.search).get('src') || 'Website',
+    purpose:$('f_purpose').value, type:$('f_type').value, area:$('f_area').value, budget:$('f_budget').value, propId: pendingPropId || undefined });
+  if (r.ok){ myLeadId = r.leadId; pendingPropId=''; toast('Dhanyavaad! Matching properties neeche hain.'); showFormMatches(r); }
+  else toast('Kuch gadbad hui — dobara try karein');
+});
+
+/* ================= Customer page ================= */
+async function loadCustomer(lid){
+  myLeadId = lid;
+  $('heroBox').classList.add('hidden'); $('reqCard').classList.add('hidden');
+  const r = await api('customer', { id: lid });
+  const card = $('customerCard'); card.classList.remove('hidden');
+  if (!r.ok){ $('custTitle').textContent = 'Page nahi mila'; return; }
+  $('custTitle').textContent = 'Namaste, '+r.lead.name;
+  $('custReq').textContent = 'Requirement: '+(r.lead.requirement||'-')+' • Status: '+r.lead.status;
+  $('custMatches').innerHTML = (r.matches||[]).map(p => propCard(p,
+    '<p style="margin-top:9px"><button class="btn btn-sm" onclick="showBook(\''+p.id+'\',\''+esc(p.title).replace(/'/g,"\\'")+'\')">Site visit book karein</button></p>')).join('')
+    || '<p class="muted">Abhi match nahi hai — nayi listing aate hi bot bhejega.</p>';
+  custSlots = r.slots || [];
+  $('custVisits').innerHTML = (r.visits||[]).length ? r.visits.map(v =>
+    '<div class="card" style="margin-bottom:8px"><b>'+esc(v.title)+'</b> — '+esc(v.date)+' • '+esc(v.time)
+    + (v.location ? ' • <a href="'+esc(v.location)+'" target="_blank">Location</a>' : '')
+    + ' <button class="btn-ghost btn-sm" style="float:right" onclick="cancelVisit(\''+v.id+'\')">Cancel</button></div>').join('')
+    : '<p class="muted">Koi visit book nahi hai.</p>';
+  card.scrollIntoView({ behavior:'smooth' });
+}
+function showBook(propId, title){
+  bookPropId = propId; $('bookPropName').textContent = title;
+  $('slotSelect').innerHTML = custSlots.map(s=>{
+    const d = new Date(s.date+'T00:00:00');
+    return '<option value="'+s.date+'|'+s.time+'">'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+' — '+s.time+'</option>';
+  }).join('') || '<option value="">Koi slot khaali nahi</option>';
+  $('bookBox').classList.remove('hidden');
+}
+function hideBook(){ $('bookBox').classList.add('hidden'); }
+async function confirmBooking(){
+  const v = $('slotSelect').value; if (!v) return;
+  const [date, time] = v.split('|');
+  const r = await api('book', { leadId: myLeadId, propId: bookPropId, date, time });
+  if (r.ok){ toast('Site visit confirm! Reminder ek din pehle WhatsApp par aayega.'); hideBook(); loadCustomer(myLeadId); }
+  else toast(r.error || 'Slot book nahi hua');
+}
+async function cancelVisit(visitId){
+  const r = await api('cancel', { visitId });
+  if (r.ok){ toast('Visit cancel ho gaya.'); loadCustomer(myLeadId); } else toast('Cancel nahi hua');
+}
+
+/* ================= Admin ================= */
+function route(){
+  if (location.hash.startsWith('#admin')){ $('publicView').classList.add('hidden'); $('adminView').classList.remove('hidden'); }
+  else { $('adminView').classList.add('hidden'); $('publicView').classList.remove('hidden'); }
+}
+window.addEventListener('hashchange', route);
+function showPublic(){ location.hash=''; route(); }
+function tryPin(){
+  if ($('pinInput').value === CONFIG.adminPin){ sessionStorage.setItem('estate_admin','1'); openDash(); }
+  else toast('Galat PIN');
+}
+async function openDash(){
+  $('pinCard').classList.add('hidden'); $('dashCard').classList.remove('hidden');
+  await refreshAdmin();
+}
+let ADMIN = null;
+async function refreshAdmin(){
+  ADMIN = await api('admin');
+  if (!ADMIN || !ADMIN.ok){ toast('Admin data load nahi hua — setup / apiUrl check karein'); return; }
+  renderOverview(); renderLeads(); renderVisits(); renderProps(); renderFollow();
+}
+function tabGo(t){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+  ['overview','leads','visits','properties','followups'].forEach(x=>$('tab-'+x).classList.toggle('hidden', x!==t));
+}
+function pill(st){ return '<span class="pill pill-'+st.replace(/ /g,'')+'">'+esc(st)+'</span>'; }
+function renderOverview(){
+  const order = ['New','Interested','Site visit','Deal closed','Lost'];
+  $('statBoxes').innerHTML = order.map(s=>'<div class="stat"><div class="n">'+(ADMIN.counts[s]||0)+'</div><div class="l">'+s+'</div></div>').join('')
+    + '<div class="stat"><div class="n">'+ADMIN.leads.length+'</div><div class="l">Total leads</div></div>';
+  $('bySource').innerHTML = Object.entries(ADMIN.bySource).map(([k,v])=>'<p style="padding:4px 0;border-bottom:1px solid var(--line)"><b>'+esc(k)+'</b><span style="float:right">'+v+'</span></p>').join('') || '<p class="muted">No leads yet</p>';
+}
+function renderLeads(){
+  const st=$('fltStatus').value, so=$('fltSource').value, q=($('fltSearch').value||'').toLowerCase();
+  const rows = ADMIN.leads.filter(l=> (!st||l.status===st) && (!so||l.source===so) && (!q || (l.name+' '+l.phone).toLowerCase().includes(q)));
+  $('leadRows').innerHTML = rows.map(l=>'<tr><td><b>'+esc(l.name)+'</b></td><td>'+esc(l.phone)+'</td><td>'+esc(l.source)+'</td><td>'+esc(l.requirement||'')+'</td><td>'+pill(l.status)+'</td>'
+    + '<td><button class="btn-ghost btn-sm" onclick="leadDetail(\''+l.id+'\')">Details</button></td></tr>').join('') || '<tr><td colspan="6" class="muted">No leads match</td></tr>';
+}
+function leadDetail(id){
+  const l = ADMIN.leads.find(x=>x.id===id); if(!l) return;
+  const pageUrl = location.origin + location.pathname + '?l=' + l.id;
+  const waText = encodeURIComponent('Hi '+l.name+', aapki requirement ke hisaab se properties yahan dekhein: '+pageUrl);
+  const waNum = String(l.phone).replace(/\D/g,'');
+  $('leadDetail').classList.remove('hidden');
+  $('leadDetail').innerHTML = '<h2>'+esc(l.name)+' — '+esc(l.phone)+'</h2>'
+    + '<p class="muted">Source: '+esc(l.source)+' • Requirement: '+esc(l.requirement||'-')+' • Follow-ups sent: '+(l.followUps||0)+(l.notes ? ' • Note: '+esc(l.notes) : '')+'</p>'
+    + '<label>Status badlein</label><div class="grid2"><select id="ld_status">'
+    + ['New','Interested','Site visit','Deal closed','Lost'].map(s=>'<option '+(s===l.status?'selected':'')+'>'+s+'</option>').join('')
+    + '</select><button class="btn-dark" onclick="saveLeadStatus(\''+l.id+'\')">Save status</button></div>'
+    + '<p style="margin-top:12px"><a href="https://wa.me/'+waNum+'?text='+waText+'" target="_blank"><button class="btn">Properties WhatsApp karein</button></a> '
+    + '<a href="?l='+l.id+'" target="_blank"><button class="btn-ghost">Customer page</button></a></p>';
+  $('leadDetail').scrollIntoView({ behavior:'smooth' });
+}
+async function saveLeadStatus(id){
+  const r = await api('admin_update', { kind:'lead_status', id, status: $('ld_status').value });
+  if (r.ok){ toast('Status update ho gaya'); refreshAdmin(); } else toast('Update fail');
+}
+function renderVisits(){
+  $('visitRows').innerHTML = ADMIN.visits.slice().sort((a,b)=> (a.date+a.time)<(b.date+b.time)?-1:1).map(v =>
+    '<tr><td>'+esc(v.date)+'</td><td>'+esc(v.time)+'</td><td>'+esc(v.title)+'</td><td>'+esc(v.leadName)+' ('+esc(v.leadPhone)+')</td><td>'+esc(v.status)+'</td>'
+    + '<td>'+(v.status==='Booked' ? '<button class="btn-ghost btn-sm" onclick="visitStatus(\''+v.id+'\',\'Done\')">Done</button> <button class="btn-ghost btn-sm" onclick="visitStatus(\''+v.id+'\',\'No-show\')">No-show</button>' : '')+'</td></tr>').join('')
+    || '<tr><td colspan="6" class="muted">No visits</td></tr>';
+}
+async function visitStatus(id, status){
+  const r = await api('admin_update', { kind:'visit_status', id, status });
+  if (r.ok){ toast('Visit: '+status); refreshAdmin(); }
+}
+function renderProps(){
+  $('propRows').innerHTML = ADMIN.properties.map(p=>'<tr><td><b>'+esc(p.title)+'</b></td><td>'+esc(p.area)+'</td><td>'+esc(p.type)+'</td><td>'+esc(fmtPrice(p.price,p.purpose))+'</td><td>'+esc(p.status)+'</td>'
+    + '<td><button class="btn-ghost btn-sm" onclick="editProp(\''+p.id+'\')">Edit</button></td></tr>').join('') || '<tr><td colspan="6" class="muted">No properties</td></tr>';
+}
+function editProp(id){
+  const p = ADMIN.properties.find(x=>x.id===id); if(!p) return;
+  $('p_id').value=p.id; $('p_title').value=p.title; $('p_status').value=p.status; $('p_purpose').value=p.purpose;
+  $('p_type').value=p.type; $('p_area').value=p.area; $('p_price').value=p.price; $('p_size').value=p.size||'';
+  $('p_photo').value=p.photo||''; $('p_location').value=p.location||'';
+  $('propFormTitle').textContent = 'Edit property — '+p.title;
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function resetPropForm(){ ['p_id','p_title','p_price','p_size','p_photo','p_location'].forEach(i=>$(i).value=''); $('propFormTitle').textContent='Add property'; }
+async function saveProperty(){
+  const property = { id: $('p_id').value || undefined, title: $('p_title').value.trim(), status: $('p_status').value,
+    purpose: $('p_purpose').value, type: $('p_type').value, area: $('p_area').value,
+    price: Number($('p_price').value)||0, size: $('p_size').value.trim(), photo: $('p_photo').value.trim(), location: $('p_location').value.trim() };
+  if (!property.title){ toast('Title zaroor bharein'); return; }
+  const r = await api('admin_update', { kind:'property_save', property });
+  if (r.ok){ toast('Property save ho gayi'); resetPropForm(); refreshAdmin(); initPublic(); } else toast('Save fail');
+}
+function renderFollow(){
+  $('followList').innerHTML = ADMIN.followDue.length ? ADMIN.followDue.map(l =>
+    '<div class="card due"><b>'+esc(l.name)+'</b> — '+esc(l.phone)+' • '+esc(l.requirement||'')+'<br>'
+    + '<span class="muted">Last activity: '+esc((l.lastIn||l.createdAt||'').slice(0,10))+' • Follow-ups sent: '+(l.followUps||0)+' • Status: '+esc(l.status)+'</span> '
+    + '<button class="btn-ghost btn-sm" style="float:right" onclick="leadDetail(\''+l.id+'\');tabGo(\'leads\')">Open</button></div>').join('')
+    : '<p class="muted">Koi follow-up due nahi hai. </p>';
+}
+
+/* ================= init ================= */
+route();
+initPublic();
+if (location.hash.startsWith('#admin') && sessionStorage.getItem('estate_admin')==='1') openDash();
+</script>
+</body>
+</html>
